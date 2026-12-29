@@ -253,6 +253,20 @@ def main():
         optimizer, num_warmup_steps=int(total_steps * args.warmup_ratio),
         num_training_steps=total_steps)
 
+    # ---- SwanLab 记录（可 --swanlab off 关闭）----
+    use_swan = args.swanlab != "off"
+    if use_swan:
+        import swanlab
+        swanlab.init(
+            project="demo1-tnews-bert",
+            experiment_name=args.name,
+            mode="offline" if args.swanlab == "offline" else "online",
+            config={"model": args.model, "max_len": args.max_len, "batch_size": args.bs,
+                    "epochs": args.epochs, "learning_rate": args.lr, "dropout": args.dropout,
+                    "warmup_ratio": args.warmup_ratio, "seed": args.seed,
+                    "use_keywords": bool(args.use_keywords), "device": device,
+                    "n_train": len(train_rows)})
+
     history, best_score, best_acc_seen, best_state = [], -1.0, -1.0, None
     for epoch in range(1, args.epochs + 1):
         tr_loss = train_one_epoch(model, train_loader, optimizer, scheduler, device,
@@ -263,6 +277,9 @@ def main():
                         "dev_loss": round(dev_loss, 4)})
         print(f"[评估] epoch {epoch}: train_loss={tr_loss:.4f} dev_acc={dev_acc:.4f} "
               f"dev_f1={dev_f1:.4f} dev_loss={dev_loss:.4f}")
+        if use_swan:
+            swanlab.log({"train_loss": tr_loss, "dev_acc": dev_acc,
+                         "dev_f1": dev_f1, "dev_loss": dev_loss})
         score = dev_f1 if args.select_by == "f1" else dev_acc
         best_acc_seen = max(best_acc_seen, dev_acc)
         if score > best_score:
@@ -275,6 +292,9 @@ def main():
     print("=" * 70)
     print(f"[测试] acc={test_acc:.4f} macro_f1={test_f1:.4f} loss={test_loss:.4f}")
     print(f"[测试] 选中的轮次 dev_acc={best_acc_seen:.4f}")
+    if use_swan:
+        swanlab.log({"final/test_acc": test_acc, "final/test_f1": test_f1})
+        swanlab.finish()
 
     all_labels = list(range(num_labels))
     report = classification_report(golds, preds, labels=all_labels, target_names=names,

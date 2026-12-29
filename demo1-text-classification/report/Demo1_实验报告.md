@@ -297,4 +297,10 @@ runs/
 └── data_dist.png    数据集分布
 ```
 
-SwanLab 联动：代码中 `--swanlab online` 会把每轮 loss/acc 与超参数同步到云端看板，可直接用于横向对比和汇报展示；本次批量实验使用 `offline` 模式（本地记录，避免未登录时阻塞），事后可用 `swanlab sync <日志目录>` 上传。
+SwanLab 联动：代码中 `--swanlab online` 会把每轮 loss/acc 与超参数同步到云端看板，可直接横向对比。本次基线 main 与最终版 rob_kw 两组均以 online 模式上传到同一云端项目，可在看板中对比训练曲线与最终指标：
+
+- SwanLab 项目：https://swanlab.cn/@Nyj/demo1-tnews-bert
+- 基线 main：https://swanlab.cn/@Nyj/demo1-tnews-bert/runs/un4fmfsi
+- 最终版 rob_kw：https://swanlab.cn/@Nyj/demo1-tnews-bert/runs/o1j30lol
+
+其余消融组（lr5e-5 / drop0.3 / bs32）为本地记录，曲线与混淆矩阵见本报告对应图表。

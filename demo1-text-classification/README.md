@@ -95,4 +95,4 @@ python src/make_figures.py main lr5e-5 drop0.3 bs32
 - 全程 CPU 训练，无 GPU 依赖；
 - eval 时显式传入 `labels=list(range(num_labels))`，避免测试集缺少某类时 `classification_report` 维度不匹配；
 - 模型权重（`best_model.pt`，约 390MB）未提交到仓库，可通过复现命令重新生成；
-- SwanLab 默认 `offline` 本地记录，`--swanlab online` 可同步到云端看板。
+- SwanLab 记录：基线 main 与最终版 rob_kw 已 online 上传到同一云端项目，看板链接 https://swanlab.cn/@Nyj/demo1-tnews-bert ；`--swanlab offline` 可仅本地记录，`--swanlab off` 关闭。
