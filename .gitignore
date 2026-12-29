@@ -1,0 +1,28 @@
+# 模型权重（每个约 390MB，太大，不入库）
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# 训练日志与 SwanLab 本地记录
+*.log
+swanlog/
+
+# Python 缓存
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# 数据集（数据自行从官方渠道获取，不随仓库提供）
+*.txt
+!requirements.txt
+
+# 临时文件
+*.tmp
+~$*

@@ -1,0 +1,21 @@
+{
+  "results": {
+    "朴素贝叶斯": {
+      "acc": 0.687,
+      "macro_f1": 0.6099,
+      "train_seconds": 0.0
+    },
+    "逻辑回归": {
+      "acc": 0.6983,
+      "macro_f1": 0.6588,
+      "train_seconds": 3.4
+    },
+    "线性SVM": {
+      "acc": 0.7199,
+      "macro_f1": 0.6867,
+      "train_seconds": 0.1
+    }
+  },
+  "n_features": 20000,
+  "note": "jieba 分词 + TF-IDF(1-2gram) + 传统分类器；输入含关键词"
+}
